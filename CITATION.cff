@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "引用形式化证明请注明作者、标题与所用提交，并按来源标注所引用的原始证明。"
+message: "引用预印本请使用 Hexagon 编号 2612.11278v1。引用形式化证明请注明作者、标题与所用提交，并按来源标注所引用的原始证明。"
 title: "局部紧且局部可度量空间的零维完美原像"
 authors:
   - family-names: "Li"
     given-names: "Zhongshu"
     orcid: "https://orcid.org/0009-0000-8241-0182"
+url: "https://hexagonmath.org/2612.11278v1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps"
 keywords:

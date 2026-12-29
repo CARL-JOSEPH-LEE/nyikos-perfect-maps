@@ -2,6 +2,8 @@
 
 **二进制展开能把一个零维空间映满整条闭区间。换成一个局部紧、局部可度量，却未必整体可度量的空间，还能这样做吗？**
 
+**Hexagon 英文预印本**　[Zero-Dimensional Perfect Preimages of Locally Compact, Locally Metrizable Spaces](https://hexagonmath.org/2612.11278v1) · [阅读 PDF](https://hexagonmath.org/pdf/2612.11278v1)
+
 [查看原题第 11 页](https://people.math.sc.edu/nyikos/Ku.pdf#page=11) · [Goldbach 原始证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean#L415) · [含有限权的主定理](https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps/blob/aece7f40e56e88c7a7a15d3d0a42d5f5b93345ae/Paper/Main.lean#L32) · [有界情形](https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps/blob/03a59973828dddda5fb5c6fc4822fbf20160798e/Paper/Statements.lean#L73)
 
 [李忠恕](https://orcid.org/0009-0000-8241-0182) · [我们的哥德巴赫社区](https://www.goldbach.tech/)
@@ -73,6 +75,7 @@ lake env lean Audit.lean
 
 ## 来源、致谢与许可
 
+- [李忠恕，局部紧且局部可度量空间的零维完美原像](https://hexagonmath.org/2612.11278v1)，Hexagon 预印本 `2612.11278v1`，2026 年 12 月 29 日。
 - [哥德巴赫研究台的题目](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-nyikos-perfect-resolution) · [本文的原始证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean#L1) · [第 461 题的原始证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/75d1b804b6b11b9fa51172a248d0631acd33d273/lean/Conjectures/BookProblems/BookProblem461.lean#L1)
 - 感谢 `@kamyururi` 公开第 461 题的证明，感谢[我们的哥德巴赫社区](https://www.goldbach.tech/)提供研究与验证平台。OpenAI Codex 参与了数学研究、形式化及文稿撰写。
 - 代码采用 [Apache 2.0 许可证](LICENSE)。原始文件的出处、校验值及权利说明见[来源声明](NOTICE)。引用信息见[引用文件](CITATION.cff)。
