@@ -1,6 +1,7 @@
 import Paper.Codes
 import Paper.Consequences
 import Paper.Main
+import Paper.Statements
 
 #print axioms Atlas461.Atlas.full
 #print axioms Atlas461.charts_of_metric
@@ -29,3 +30,7 @@ import Paper.Main
 #print axioms NyikosUse.bounded_resolution
 #print axioms NyikosUse.weight_equivalence
 #print axioms NyikosPaper.main
+#print axioms NyikosCodes.decode_limit
+#print axioms NyikosCodes.compact_clopen_patch
+#print axioms NyikosCodes.zero_mem_iff
+#print axioms NyikosUse.bounded_resolution_all_weights
