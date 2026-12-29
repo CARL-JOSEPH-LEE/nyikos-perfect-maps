@@ -13,4 +13,4 @@ Conjectures/BookProblems/NyikosPerfectResolution.lean
 https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean
 SHA-256  7bec9f029fa25ccb4610d77c3aad76be557517abbf6342e1880238f47426ee72
 
-Lean 工具链和依赖版本沿用 Goldbach Proofs。Paper/ 下的补充证明在本仓库发布，涉及图像闭包与非零极限编码空间的同胚、由编码恢复目标点的公式、包括有限权在内的完整主定理及 ω-有界空间的推论。仓库代码使用 Apache-2.0 许可，论文正文、排版源文件和插图保留作者权利。前人工作及其来源见论文参考文献。
+Lean 工具链和依赖版本沿用 Goldbach Proofs。Paper/ 下的补充证明在本仓库发布，涉及图像闭包与非零极限编码空间的同胚、解码公式、紧集的开闭邻域、零向量出现的充要条件，以及包括有限权在内的主定理和 ω-有界推论。仓库代码使用 Apache-2.0 许可，论文正文、排版源文件和插图保留作者权利。前人工作及其来源见论文参考文献。
