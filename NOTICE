@@ -1,0 +1,16 @@
+局部紧且局部可度量空间的零维完美原像
+李忠恕（Zhongshu Li），2026 年。OpenAI Codex 参与了数学研究、形式化与文稿撰写。
+
+下列两个文件逐字节保留 Goldbach Proofs 公开的 Lean 源码，遵循原项目 Apache-2.0 许可。
+
+Conjectures/BookProblems/BookProblem461.lean
+作者 @kamyururi。本文使用其中的可数迹族构造、局部紧性和坐标片引理。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/75d1b804b6b11b9fa51172a248d0631acd33d273/lean/Conjectures/BookProblems/BookProblem461.lean
+SHA-256  c07599889b7b9bc81842c2cc1bc6f633d67a2543c34ead0e4af2f0319397fd07
+
+Conjectures/BookProblems/NyikosPerfectResolution.lean
+作者 @carl-joseph-lee（李忠恕）。给出到指定空间的不可约完美满射及其基数、权与 ω-有界性结论。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean
+SHA-256  7bec9f029fa25ccb4610d77c3aad76be557517abbf6342e1880238f47426ee72
+
+Lean 工具链和依赖版本沿用 Goldbach Proofs。Paper/ 下的补充证明在本仓库发布，涉及图像闭包与非零极限编码空间的同胚、原像的解码公式及 ω-有界空间的推论。仓库代码使用 Apache-2.0 许可，论文正文、排版源文件和插图保留作者权利。前人工作及其来源见论文参考文献。
