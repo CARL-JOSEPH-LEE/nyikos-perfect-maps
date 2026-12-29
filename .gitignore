@@ -5,3 +5,7 @@
 *.synctex.gz
 *.xdv
 *.toc
+
+# 中文工作稿仅保存在本地
+/docs/*-zh.pdf
+/docs/*-zh.tex
