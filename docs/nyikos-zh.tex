@@ -1,0 +1,306 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=26mm,bottom=27mm,left=29mm,right=29mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xeCJK,xcolor,booktabs,hyperref}
+\usepackage{fancyhdr}
+\IfFontExistsTF{STSong}{
+  \setCJKmainfont[BoldFont=STZhongsong,ItalicFont=STKaiti,Scale=.95]{STSong}
+}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf,Scale=.95]{FandolSong-Regular.otf}}
+\definecolor{ink}{RGB}{18,55,104}
+\definecolor{quiet}{RGB}{79,88,103}
+\hypersetup{unicode=true,hypertexnames=false,colorlinks=true,allcolors=ink,
+ pdftitle={局部紧且局部可度量空间的零维完美原像},
+ pdfauthor={Zhongshu Li},pdfsubject={一般拓扑学、完美映射与局部可度量空间},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}李忠恕}
+\fancyhead[R]{\small\color{quiet}Nyikos 的零维完美原像问题}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{20pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.10}\raggedbottom
+\clubpenalty=9500\widowpenalty=9500\displaywidowpenalty=9500
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘\quad 要}
+\newtheoremstyle{zh}{9pt plus 2pt}{6pt plus 2pt}{\normalfont}{}{\bfseries}{.}{.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{prop}[thm]{命题}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\Gamma}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\tr}{\mathbin{\upharpoonright}}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\src}[1]{\unskip\nobreak\hspace{.06em}\textsuperscript{\normalfont\scriptsize\hyperlink{b#1}{[#1]}}}
+\newcommand{\repo}{https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps}
+\newcommand{\rev}{\repo/blob/aece7f40e56e88c7a7a15d3d0a42d5f5b93345ae}
+\newcommand{\atlas}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/75d1b804b6b11b9fa51172a248d0631acd33d273/lean/Conjectures/BookProblems/BookProblem461.lean\#L#1}{#2}}
+\newcommand{\lean}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean\#L#1}{#2}}
+\newcommand{\supp}[3]{\href{\rev/Paper/#1.lean\#L#2}{#3}}
+\newcommand{\nyikos}{https://people.math.sc.edu/nyikos/Ku.pdf}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{局部紧且局部可度量空间的零维完美原像}{title}
+\begin{center}
+\vspace*{7pt}
+{\fontsize{21}{26}\selectfont 局部紧且局部可度量空间的零维完美原像\par}
+\vspace{6pt}
+{\large Nyikos 问题 8 的肯定解答\par}
+\vspace{13pt}
+{\large\hypersetup{urlcolor=black}\href{https://orcid.org/0009-0000-8241-0182}{李忠恕}\par}
+\vspace{2pt}
+{\normalsize\hypersetup{urlcolor=black}\href{https://www.goldbach.tech/}{Our Goldbach Community}\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+我们肯定地回答了 Nyikos 的问题~8 及其附问。每个局部紧且局部可度量的 Hausdorff 空间 $X$ 都是某个零维、局部紧且局部可度量空间 $Y$ 的完美像。映射可取为不可约满射，且 $Y$ 与 $X$ 同基数、同权。若 $X$ 为 $\omega$-有界空间，$Y$ 也为 $\omega$-有界空间。证明用集合族给点编码，再取编码映射的图像闭包。每个非零极限编码唯一确定原空间中的一个点，而集合族在紧集上只有可数多种迹，因而原像局部可度量。主定理和解码公式已用 Lean~4 形式化。
+\end{abstract}
+
+\section{问题与主定理}
+二进制展开给出了从零维空间到连通空间的一个完美满射。
+\[
+       \{0,1\}^{\mathbb N}\longrightarrow [0,1],\qquad
+       (a_1,a_2,\ldots)\longmapsto\sum_{n=1}^{\infty}\frac{a_n}{2^n}.
+\]
+左边取乘积拓扑，是有开闭基的紧空间。右边是连通的闭区间。映射把表示同一个实数的两个展开合并，例如 $(0.1000\ldots)_2$ 与 $(0.0111\ldots)_2$，每条纤维至多含两个点。
+
+Nyikos 在 \emph{Generalized Kurepa and MAD Families and Topology} 的\href{\nyikos\#page=11}{问题~8}\src{1}中问，能否对每个局部紧且局部可度量的空间作类似的表示，要求原像零维且仍然局部紧、局部可度量？若 $X$ 还满足 $\omega$-有界性，原像能否也满足这一条件？
+
+本文采用 ZFC，所有空间均为 Hausdorff 空间。零维指有开闭基。完美映射指连续、闭且纤维紧的映射。不可约满射是指限制到任何真闭子集都不再满射的映射。记 $w(X)$ 为基的最小基数。若每个可数子集的闭包都紧，就称该空间为\mbox{$\omega$-有界空间}。
+
+\begin{thm}\label{main}
+对每个局部紧且局部可度量的空间 $X$，存在零维、局部紧且局部可度量的空间 $Y$ 和不可约完美满射 $f:Y\to X$，满足
+\[
+             |Y|=|X|,\qquad w(Y)=w(X).
+\]
+若 $X$ 为 $\omega$-有界空间，则 $Y$ 也为 $\omega$-有界空间。
+\end{thm}
+
+\noindent 本文的构造允许一个点有多个编码，正如 $\tfrac12$ 有两个二进制展开。反过来，每个编码必须唯一确定一个点，而且解码映射必须连续且闭。
+
+\newpage
+\section{为什么要取图像闭包}\label{codes}
+Morita 证明了每个可度量空间都是某个零维可度量空间的完美像\src{2}。在更一般的正则空间上，van Mill 与 Woods 的引理~1.5\src{3}用正则闭集的布尔代数构造不可约完美满射。对 Nyikos 的问题，困难在于原像还须局部可度量。设想对每个可度量开邻域分别作此构造，再对所得空间取拓扑和。若某个点属于无穷多个邻域，它的纤维就分成无穷多个互不相交的非空开集，因而不紧。
+
+我们用一个集合族同时记录所有邻域的信息。对 $\F\subseteq\mathcal P(X)$ 和 $D\subseteq X$，记 $\F\tr D=\{P\cap D:P\in\F\}$。这个族的大小只计算不同的交集。
+
+\begin{lem}[可数迹族]\label{atlas}
+设 $X$ 局部紧且局部可度量。存在包含空集、对有限并封闭的集合族 $\F\subseteq\mathcal P(X)$，满足以下三条性质。
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item 每个 $P\in\F$ 都包含在某个紧集内。
+\item 若 $K$ 紧、$W$ 开且 $K\subseteq W$，则有 $P\in\F$ 使 $K\subseteq P\subseteq W$。
+\item 对每个紧集 $D$，$\F\tr D$ 至多可数。
+\end{enumerate}
+\end{lem}
+
+引理~\ref{atlas} 取自 \texttt{@kamyururi} 为 \emph{Open Problems in Topology II} 第~461 题给出的形式化证明\src{4}。第~\ref{extension} 节给出完整论证。这里的三条性质各有用途。第一条把单个坐标的作用范围限制在一个紧集内，第二条使编码能区分不同的点，第三条使每个局部只需读取可数多个坐标。
+
+\hd{隶属关系给出的编码}
+给 $2=\{0,1\}$ 赋予离散拓扑，$2^{\F}$ 取乘积拓扑。对每个点，逐一记录它属于 $\F$ 中的哪些集合。这样得到映射
+\[
+      e:X\longrightarrow 2^{\F},\qquad e(x)(P)=\mathbf 1_P(x).
+\]
+集合 $P\in\F$ 未必开闭，故 $e$ 未必连续。若只保留原有编码，沿边界趋近时可能丢失极限。我们同时记录点的位置与编码，在乘积空间中取图像的闭包\src{5}。
+\begin{equation}\label{graph}
+ \G=\cl{\{(x,e(x)):x\in X\}}\ \subseteq X\times 2^{\F},\qquad p(x,v)=x .
+\end{equation}
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\newcommand{\twolines}{%
+\color{quiet}\thinlines
+\put(12,12){\line(1,0){145}}\put(12,12){\line(0,1){51}}
+\put(8,18){\makebox(0,0)[r]{$0$}}\put(8,55){\makebox(0,0)[r]{$1$}}
+\put(18,3){\makebox(0,0){$0$}}\put(84,2){\makebox(0,0){$1/2$}}\put(150,3){\makebox(0,0){$1$}}
+\multiput(84,13)(0,4){11}{\line(0,1){1.6}}
+\color{ink}\linethickness{1.35pt}
+\put(18,18){\line(1,0){64}}\put(84,55){\line(1,0){66}}
+\put(18,18){\circle*{4}}\put(84,55){\circle*{4}}\put(150,55){\circle*{4}}}
+\small
+\begin{picture}(390,81)
+\put(5,3){\begin{picture}(162,75)\twolines
+\linethickness{.75pt}\put(84,18){\circle{4.4}}\put(84,72){\makebox(0,0){原图像}}\end{picture}}
+\put(186,37){\makebox(0,0){\large$\longrightarrow$}}
+\put(217,3){\begin{picture}(162,75)\twolines
+\put(84,72){\makebox(0,0){图像闭包}}
+\color[rgb]{.73,.26,.06}\put(84,18){\circle*{5.5}}
+\put(92,24){\makebox(0,0)[l]{\footnotesize 补入的极限点}}\end{picture}}
+\end{picture}
+\par\smallskip
+\parbox{.94\linewidth}{\footnotesize\textbf{图 1}\quad 仅画出 $[0,1]$ 上 $P=[1/2,1]$ 这一个坐标。取闭包后，$1/2$ 上方保留了两种取值。要凭编码确定原来的位置，需要同时使用整个集合族。}
+\end{center}
+
+图~1 左图中，高度为 $0$ 的部分在图像内是闭集，投影到横轴上却得到半开区间 $[0,1/2)$。补入极限点后，同一高度上的部分投影到闭区间 $[0,1/2]$。下一节将这一观察用于所有坐标。
+
+\newpage
+\section{从极限编码恢复原空间}\label{decode}
+式~\eqref{graph} 中的 $p$ 是完美满射。事实上，图像本身已映满 $X$。立方体 $2^\F$ 紧，故乘积到 $X$ 的投影是闭映射，限制到闭集 $\G$ 上仍然闭，且每条纤维都紧。
+
+令 $\mathbf 0$ 为全零向量。把所有可能的非零极限编码放在一起，记
+\[
+ S=\cl{e[X]}\setminus\{\mathbf 0\},\qquad H_P=\{v\in S:v(P)=1\}\quad(P\in\F).
+\]
+这里 $\cl{e[X]}$ 在 $2^\F$ 中取闭包。下面的交集公式则只涉及 $X$ 中的闭包。
+
+\begin{prop}\label{dec}
+第二投影 $q(x,v)=v$ 给出同胚 $q:\G\to S$。对每个 $v\in S$，
+\begin{equation}\label{inverse}
+        \{p(q^{-1}(v))\}=\bigcap_{\substack{P\in\F\\ v(P)=1}}\cl P .
+\end{equation}
+\end{prop}
+\begin{proof}
+若 $e(\,\cdot\,)(P)$ 在开集 $U$ 上恒为 $b$，则对任意 $(x,v)\in\G$，只要 $x\in U$ 就有 $v(P)=b$。否则开集 $U\times\{u:u(P)\ne b\}$ 会与图像不交，却包含它的一个闭包点。
+
+固定 $(x,v)\in\G$。给定 $x$ 的开邻域 $W$，由局部紧性和引理~\ref{atlas}，可选紧集 $K$ 及 $P\in\F$ 使
+\[
+                x\in\intr K\subseteq K\subseteq P\subseteq W .
+\]在 $\intr K$ 上第 $P$ 位恒为 $1$，故 $v(P)=1$。由此 $v\ne\mathbf 0$，而连续投影保证 $v\in\cl{e[X]}$。另一方面，若 $v(P)=1$，则 $x\in\cl P$，因为这一位在 $X\setminus\cl P$ 上为零。对任意 $y\ne x$，取与 $y$ 的某邻域不交的 $W$，上述 $P$ 便满足 $y\notin\cl P$。这就证明了交集恰为 $\{x\}$，也证明了 $q$ 单射。
+
+还须证明 $q$ 满射且逆连续。设 $C$ 是 $\G$ 的闭子集。对每个 $P$ 取包含它的紧集 $D$。由刚才的论证，
+\[
+          q[C]\cap H_P=q[C\cap p^{-1}(D)]\cap H_P.
+\]
+由于 $p^{-1}(D)$ 是 $D\times2^\F$ 的闭子集，$C\cap p^{-1}(D)$ 紧，其像在 $S$ 中闭。故 $q[C]$ 在每个 $H_P$ 上相对闭。各 $H_P$ 是 $S$ 的开覆盖，故 $q$ 是闭映射。其像含有稠密子集 $e[X]$，从而等于 $S$。这就得到同胚和式~\eqref{inverse}。
+\end{proof}
+
+\begin{prop}\label{patch}
+每个 $H_P$ 都是紧且可度量的开闭集。故 $\G$ 零维、局部紧且局部可度量。
+\end{prop}
+\begin{proof}
+$H_P$ 在紧空间 $\cl{e[X]}$ 中开闭。若 $R,T\in\F$ 且 $P\cap R=P\cap T$，则
+\[
+                 v(P)=1\quad\Longrightarrow\quad v(R)=v(T)
+\]
+对 $v\in e[X]$ 成立。此条件在立方体中是闭的，故对所有极限编码也成立。取紧集 $D\supseteq P$，由 $\F\tr D$ 至多可数知 $\F\tr P$ 至多可数。为每种迹各选一个代表坐标，这些坐标已能分离 $H_P$ 中的点。将 $H_P$ 投影到这些坐标上便得到连续单射。由于定义域紧、值域为 Hausdorff 空间，该投影是拓扑嵌入。于是 $H_P$ 同胚于可数乘积 $2^{\mathbb N}$ 的一个子空间，因而可度量。最后，$S$ 作为立方体的子空间有开闭基，且被这些 $H_P$ 覆盖。
+\end{proof}
+
+\newpage
+\section{可数迹族的构造}\label{extension}
+我们证明引理~\ref{atlas}。一个紧集可能与不可数多个坐标邻域相交，因而仅在各个邻域中独立选取可数基，并不能控制总的迹数。下面按文献\src{4} 的构造，逐次扩大已覆盖的开集，每次都保持旧区域内各紧集上的迹族不变。
+
+\hd{延拓的次序}
+考虑有序对 $(U,\F)$，其中 $U\subseteq X$ 开，$\F$ 在空间 $U$ 上满足引理的全部条件。若 $U\subseteq U'$、$\F\subseteq\F'$，且每个紧集 $C\subseteq U$ 都满足
+\[
+                    \F'\tr C=\F\tr C ,
+\]
+则称 $(U',\F')$ 延拓了 $(U,\F)$。在空集上可取 $\{\varnothing\}$。任一非空链逐项取并便给出上界。由紧性，并集中的每个紧集都落在链的某一开集内。在该域内可以应用第二条性质，且此后该紧集上的迹族不再改变。由佐恩引理可取极大对 $(U,\F)$。
+
+每个点都有第二可数的开邻域。只须在可度量的开邻域内取紧邻域，再取内部，因为紧度量空间第二可数。我们将对任意第二可数开集 $V$ 把极大对延拓到 $U\cup V$，由此即得 $U=X$。
+
+\hd{在交叠处相容地选集}
+开集 $U\cap V$ 局部紧且第二可数，故有紧集列
+\[
+ E_0=E_1=\varnothing,\qquad E_n\subseteq\intr E_{n+1},\qquad
+ U\cap V=\bigcup_{n\ge0}\intr E_n .
+\]
+例如，取相对紧开集的可数覆盖，逐步用紧邻域包住前一级和下一开集的闭包。给定紧集 $K$ 和开集 $W$，其中 $K\subseteq W$ 且 $\cl W$ 是 $V$ 中的紧集。由旧族的第二条性质，逐个选取 $P_n\in\F$ 使
+\begin{equation}\label{rings}
+ (K\cap E_{n+2})\setminus\intr E_{n+1}
+       \ \subseteq\ P_n\ \subseteq\ (W\cap U)\setminus E_n .
+\end{equation}
+左端紧且落在右端开集内。设 $P=(K\setminus U)\cup\bigcup_{n\ge0}P_n$。对 $x\in K\cap U$，取最小的 $j$ 使 $x\in E_j$，则 $j\ge2$ 且 $x\in P_{j-2}$，故 $K\subseteq P\subseteq W$。
+
+若 $C\subseteq U$ 紧，$C\cap\cl W$ 是交叠处的紧集，包含在某个 $E_N$ 中。式~\eqref{rings} 保证 $n\ge N$ 时 $P_n\cap C=\varnothing$。因此 $P\cap C$ 等于旧族中有限并 $\bigcup_{n<N}P_n$ 在 $C$ 上的迹。
+
+\hd{完成延拓}
+取 $V$ 内由相对紧开集组成的可数基。对其中每一对满足 $\cl B\subseteq W$ 的基元 $B,W$，以上法为 $K=\cl B$ 选一个 $P$。把这些集合加入旧族并取所有有限并，得到 $\F'$。旧紧集上的迹不变，每个新成员也仍有紧支撑。
+
+设 $L\subseteq U\cup V$ 紧，$O$ 是包含 $L$ 的开集。以满足 $\cl B\subseteq W\subseteq O\cap V$ 的基元 $B$ 覆盖 $L\setminus U$，取有限子覆盖。令 $Q$ 为对应各 $P$ 的并，则 $L\setminus U\subseteq\intr Q$ 且 $Q\subseteq O$。剩余的紧集 $L\setminus\intr Q$ 落在 $U$ 中，用旧族在 $O\cap U$ 内选取集合盖住它，再与 $Q$ 取并即可。
+
+最后须检查旧族在跨越两个开集的 $L$ 上只有可数多种迹。取紧集 $D\subseteq U$ 使 $L\setminus V\subseteq\intr D$。对任意旧成员 $P$，取 $U$ 中的紧集 $C\supseteq P$。由于 $(L\cap C)\setminus\intr D$ 是 $U\cap V$ 中的紧集，它包含在某个 $E_n$ 中，故
+\[
+          L\cap P=L\cap\bigl((D\cup E_n)\cap P\bigr).
+\]
+对每个 $n$，右端只有可数多种可能。让 $n$ 取遍自然数，再加入可数多个新成员并作有限并，迹族仍至多可数。这就完成延拓，证明了引理~\ref{atlas}。\hfill$\square$
+
+\newpage
+\section{不可约性、基数与权}\label{minimal}
+映射 $p:\G\to X$ 已经是完美满射。为使它不可约，我们先在所有仍能映满 $X$ 的闭子集中取一个极小元，再比较这个闭子集与 $X$ 的基数和权。
+
+\begin{lem}\label{restriction}
+设 $p:Z\to X$ 为完美满射。存在闭子集 $Y\subseteq Z$ 使得限制映射 $p|_Y:Y\to X$ 为不可约完美满射。
+\end{lem}
+\begin{proof}
+设 $\mathcal C$ 是 $Z$ 中仍然映满 $X$ 的闭集所成的族。对 $\mathcal C$ 中的任意非空链和任意 $x\in X$，各成员在紧纤维 $p^{-1}(x)$ 上截出的闭集具有有限交性质。因此链的交仍映满 $X$。由佐恩引理，$\mathcal C$ 有极小元 $Y$。限制到闭集保持完美性，极小性给出不可约性。
+\end{proof}
+
+\begin{proof}[定理~\ref{main} 的证明]
+若 $|X|<\cc=2^{\aleph_0}$，则 $X$ 已有开闭基。事实上，给定 $x\in U$ 且 $U$ 开，由局部紧 Hausdorff 空间的完全正则性，存在连续函数 $g:X\to[0,1]$ 在 $x$ 处为 $0$，在 $X\setminus U$ 上为 $1$。取 $t\in(0,1)\setminus g[X]$，则 $g^{-1}([0,t))$ 为包含 $x$ 且落在 $U$ 内的开闭集。此时取恒等映射即可。
+
+设 $|X|\ge\cc$。对式~\eqref{graph} 中的 $p:\G\to X$ 应用引理~\ref{restriction}，得到不可约完美满射 $f=p|_Y$。$Y$ 是 $\G$ 的闭子空间，故由命题~\ref{patch} 知 $Y$ 零维、局部紧且局部可度量。对任意紧集 $D\subseteq X$，$f^{-1}(D)$ 是 $D\times 2^\F$ 的闭子集，因而紧。
+
+\emph{基数。}每个紧的局部可度量空间都可由有限个第二可数开子空间覆盖，因而第二可数。其每个点由包含它的基元唯一确定。应用于各条纤维，得到
+\[
+                 |X|\le |Y|\le |X|\cdot\cc=|X|.
+\]
+
+\emph{权。}取 $Y$ 的基 $\B$，使 $|\B|=w(Y)$。对 $\B$ 的每个有限子族 $\mathcal E$，令
+\[
+                  U_{\mathcal E}=X\setminus f\Bigl[Y\setminus\bigcup_{B\in\mathcal E} B\Bigr].
+\]
+由 $f$ 的闭性，$U_{\mathcal E}$ 是开集。它由纤维完全落在 $\bigcup\mathcal E$ 内的点组成。这些开集构成 $X$ 的基。事实上，若 $x\in U$ 且 $U$ 开，可在 $f^{-1}(U)$ 内用有限个基元盖住 $f^{-1}(x)$，于是 $x\in U_{\mathcal E}\subseteq U$。因 $\B$ 无限，其有限子族的数目等于 $|\B|$，故 $w(X)\le w(Y)$。
+
+反之，从 $X$ 的一个大小为 $w(X)$ 的基中选出所有闭包紧的基元。它们覆盖 $X$，每个这样的基元 $U$ 都满足 $f^{-1}(U)\subseteq f^{-1}(\cl U)$。右侧紧且局部可度量，因此左侧第二可数。合并这些开子空间的可数基便得 $w(Y)\le w(X)\cdot\aleph_0=w(X)$。
+
+\emph{$\omega$-有界性。}若 $X$ 是 $\omega$-有界的，对每个可数集 $A\subseteq Y$，$f[A]$ 在 $X$ 中有紧闭包。由连续性，
+\[
+                  \cl A\subseteq f^{-1}\bigl(\cl{f[A]}\bigr).
+\]
+左侧是右侧紧集的闭子集，因而紧。
+\end{proof}
+
+回到开头的例子。即使 $|Y|=|X|$，当 $X=[0,1]$ 时，$f$ 仍不可能是单射。否则由闭性知 $f$ 是同胚，与闭区间没有开闭基矛盾。
+
+\newpage
+\section{\texorpdfstring{$\omega$}{ω}-有界空间的情形}
+Nyikos 用权为 $\kappa$ 的零维、局部可度量且 $\omega$-有界的空间刻画基数为 $\kappa$ 的共尾 Kurepa 族的存在性，并问能否去掉零维条件\src{6}。第~461 题的证明\src{4} 已给出肯定答案。定理~\ref{main} 还给出了映到指定空间 $X$ 的完美满射。
+
+\begin{cor}\label{bounded}
+对局部可度量且 $\omega$-有界的 $X$，无需另设局部紧性，定理~\ref{main} 的结论仍成立。特别地，对每个无限基数 $\kappa$，若存在权为 $\kappa$ 的局部可度量 $\omega$-有界空间，则存在同样性质且同权的零维空间。
+\end{cor}
+\begin{proof}
+取 $x$ 的可度量开邻域 $U$ 和递减可数开邻域基 $(B_n)$。若每个 $\cl{B_n}$ 都有点落在 $U$ 外，取 $x_n\in\cl{B_n}\setminus U$。序列的值域有紧闭包，故所有尾集的闭包有公共点 $y\notin U$。取 $x,y$ 的不交开邻域 $V,W$。当 $n$ 充分大时，$B_n\subseteq V$，故 $x_n\notin W$，与 $y$ 的选取矛盾。
+
+故某个 $\cl{B_n}$ 落在 $U$ 中。它可度量且 $\omega$-有界，每个序列都在其值域的紧闭包中有收敛子列，故 $\cl{B_n}$ 紧。现在应用定理~\ref{main} 即可。
+\end{proof}
+
+\hd{形式化与复现}
+\href{\repo}{配套仓库}保留了两份 Goldbach 证明\src{4}\src{5}。补充证明将完美性展开为连续、闭、纤维紧三个条件，并补全有限权情形。表中链接指向相应的 Lean~4 源码，声明见\href{\rev/Audit.lean}{公理检查清单}。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+正文 & Goldbach 原始证明 & 本文补充证明 \\
+\midrule
+定理~\ref{main} & \lean{385}{不可约完美满射}、\lean{415}{原始定理} & \supp{Main}{32}{含有限权的完整定理} \\
+引理~\ref{atlas} & \atlas{291}{条件}、\atlas{606}{可数迹族的构造} & \\
+命题~\ref{dec} & \lean{155}{图像闭包}、\lean{221}{编码的单射性} & \supp{Codes}{65}{同胚}、\supp{Codes}{74}{解码公式} \\
+命题~\ref{patch} & \atlas{94}{坐标片可度量性}、\lean{259}{局部可度量性} & \\
+引理~\ref{restriction} & \lean{103}{极小闭子空间} & \\
+推论~\ref{bounded} & \atlas{675}{局部紧性} & \supp{Consequences}{8}{$\omega$-有界情形}、\supp{Consequences}{25}{同权结论} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\hd{致谢}
+感谢 \texttt{@kamyururi} 公开第~461 题的证明，感谢 \href{https://www.goldbach.tech/}{Our Goldbach 社区}提供研究与形式化验证平台。OpenAI Codex 参与了数学研究、Lean 形式化及文稿撰写。
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begingroup\footnotesize
+\newcommand{\entry}[1]{\par\smallskip\noindent\hangindent=1.95em\makebox[1.95em][l]{\hypertarget{b#1}{[#1]}}}
+\entry{1}P. Nyikos. \href{\nyikos\#page=11}{Generalized Kurepa and MAD Families and Topology}. 手稿，第~11 页，问题~8。
+\entry{2}G. Gruenhage and D. J. Lutzer. \href{https://doi.org/10.4064/fm343-1-2017}{Perfect images of generalized ordered spaces}. \emph{Fundamenta Mathematicae} 240 (2018), 175--197. 参见\href{https://webhome.auburn.edu/~gruengf/papers/PIGOFundamenta.pdf\#page=7}{命题~3.1 的证明}中引用的 Morita 定理。
+\entry{3}J. van Mill and R. G. Woods. \href{https://staff.fnwi.uva.nl/j.vanmill/papers/papers1982/cmb1982v25.0041-0047.pdf\#page=3}{Perfect images of zero-dimensional separable metric spaces}. \emph{Canadian Mathematical Bulletin} 25 (1982), 41--47. 引理~1.5。
+\entry{4}\texttt{@kamyururi}. \atlas{1}{Cofinal Kurepa families and locally metrizable $\omega$-bounded spaces}. Goldbach Proofs，第~461 题的 Lean 源码，2026 年 12 月 17 日。
+\entry{5}Z. Li. \lean{1}{NyikosPerfectResolution}. \href{https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-nyikos-perfect-resolution}{Goldbach 题目与证明}，2026 年 12 月 26 日。
+\entry{6}P. Nyikos. \href{https://people.math.sc.edu/nyikos/1000.pdf\#page=7}{First countable, countably compact, noncompact spaces}. In E. Pearl (ed.), \emph{Open Problems in Topology II}, Elsevier, 2007, 217--224. 定理~3.2 及问题~7。
+\par\endgroup
+\end{document}
