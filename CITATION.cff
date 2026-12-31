@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "引用预印本请使用 Hexagon 编号 2612.11278v1。引用形式化证明请注明作者、标题与所用提交，并按来源标注所引用的原始证明。"
-title: "局部紧且局部可度量空间的零维完美原像"
+type: software
+title: "Zero-Dimensional Perfect Preimages of Locally Compact, Locally Metrizable Spaces"
 authors:
   - family-names: "Li"
     given-names: "Zhongshu"
@@ -8,9 +9,25 @@ authors:
 url: "https://hexagonmath.org/2612.11278v1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps"
+license: Apache-2.0
 keywords:
   - 一般拓扑学
   - 完美映射
   - 局部可度量空间
   - 零维空间
   - 形式化证明
+preferred-citation:
+  type: report
+  title: "Zero-Dimensional Perfect Preimages of Locally Compact, Locally Metrizable Spaces"
+  authors:
+    - family-names: Li
+      given-names: Zhongshu
+      orcid: "https://orcid.org/0009-0000-8241-0182"
+  year: 2026
+  date-published: "2026-12-29"
+  institution:
+    name: "Hexagon"
+  number: "2612.11278v1"
+  url: "https://hexagonmath.org/2612.11278v1"
+  license: CC-BY-4.0
+  notes: "Hexagon preprint, version 1. Lean 4 proofs are available in the accompanying repository."
