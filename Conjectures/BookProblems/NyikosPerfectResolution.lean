@@ -1,5 +1,10 @@
-import Mathlib
-import Conjectures.BookProblems.BookProblem461
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Mathlib
+public import Conjectures.BookProblems.BookProblem461
+
+@[expose] public section
 
 /-!
 # A zero-dimensional perfect preimage

@@ -1,3 +1,10 @@
+Palomar edition of nyikos-perfect-maps
+
+The historical notice below describes the original sources at 2ccc62a5d4d6e4d49ee3eaca0100c3b29cb41ee5.
+The Lean files in this edition have been adapted to the Lean module system.
+Historical hashes and byte-for-byte statements refer to the pre-migration sources.
+All original credits remain in force. Challenge and Solution are new comparison modules.
+
 局部紧且局部可度量空间的零维完美原像
 李忠恕（Zhongshu Li），2026 年。OpenAI Codex 参与了数学研究、形式化与文稿撰写。
 

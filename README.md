@@ -81,3 +81,14 @@ lake env lean Audit.lean
 - [哥德巴赫研究台的题目](https://www.goldbach.tech/problems/book-problems/?lemma=L-book-problems-nyikos-perfect-resolution) · [本文的原始证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean#L1) · [第 461 题的原始证明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/75d1b804b6b11b9fa51172a248d0631acd33d273/lean/Conjectures/BookProblems/BookProblem461.lean#L1)
 - 感谢 `@kamyururi` 公开第 461 题的证明，感谢[我们的哥德巴赫社区](https://www.goldbach.tech/)提供研究与验证平台。OpenAI Codex 参与了数学研究、形式化及文稿撰写。
 - Hexagon 预印本采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。代码采用 [Apache 2.0 许可证](LICENSE)。原始文件的出处、校验值及权利说明见[来源声明](NOTICE)。引用 Lean 证明时请注明所用的提交哈希。
+
+## Palomar 核验版本
+
+本分支将论文配套代码迁移到 Lean 模块系统。上文的历史链接、文件哈希及原样保留的说明均对应[迁移前的版本](https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps/tree/2ccc62a5d4d6e4d49ee3eaca0100c3b29cb41ee5)。
+
+核验范围见[独立命题](Challenge.lean)、[证明入口](Solution.lean)和[来源与范围说明](formalization.yaml)。命题文件按核验规范留空。证明入口单独导入已证明的模块，不导入命题文件。
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+```

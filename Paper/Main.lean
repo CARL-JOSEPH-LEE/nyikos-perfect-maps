@@ -1,4 +1,9 @@
-import Conjectures.BookProblems.NyikosPerfectResolution
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Conjectures.BookProblems.NyikosPerfectResolution
+
+@[expose] public section
 
 /-!
 Theorem 1.1 as stated in the paper. The public theorem quantifies over

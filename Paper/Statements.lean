@@ -1,5 +1,10 @@
-import Paper.Codes
-import Paper.Main
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Codes
+public import Paper.Main
+
+@[expose] public section
 
 /-!
 Statements in the variables of the paper. These lemmas leave the original

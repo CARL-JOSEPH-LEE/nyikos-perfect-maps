@@ -1,7 +1,12 @@
-import Paper.Codes
-import Paper.Consequences
-import Paper.Main
-import Paper.Statements
+module
+-- Module-system port for Palomar. Original source credits are in NOTICE.
+
+public import Paper.Codes
+public import Paper.Consequences
+public import Paper.Main
+public import Paper.Statements
+
+@[expose] public section
 
 #print axioms Atlas461.Atlas.full
 #print axioms Atlas461.charts_of_metric

@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Zero-Dimensional Perfect Preimages of Locally Compact, Locally Metrizable Spaces
+  description: Every locally compact, locally metrizable Hausdorff space has a zero-dimensional locally
+    compact, locally metrizable Hausdorff perfect preimage. The map can be chosen irreducible with domain
+    of the same cardinality and weight as the target. The preimage can also preserve ω-boundedness.
+  authors:
+  - Zhongshu Li
+  license: Apache-2.0
+  responsible_maintainers:
+  - Zhongshu Li
+classification:
+  arxiv:
+  - math.GN
+  msc2020:
+  - 54C10
+  - 54D45
+sources:
+- title: Zero-Dimensional Perfect Preimages of Locally Compact, Locally Metrizable Spaces
+  authors:
+  - Zhongshu Li
+  id: https://hexagonmath.org/2612.11278v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+  note: Versioned preprint presenting this result. Parts of the formal development preceded the preprint.
+- title: P. Nyikos, Problem 8, p. 11
+  id: https://people.math.sc.edu/nyikos/Ku.pdf#page=11
+  relationship: background
+  note: The perfect image problem and its ω-bounded version.
+- title: P. Nyikos, Chapter 25, Open Problems in Topology II, Problem 7
+  id: https://people.math.sc.edu/nyikos/1000.pdf#page=7
+  relationship: background
+  note: The earlier same-weight existence question is distinct from this result.
+related_formalizations:
+- id: https://github.com/CARL-JOSEPH-LEE/nyikos-perfect-maps/tree/2ccc62a5d4d6e4d49ee3eaca0100c3b29cb41ee5
+  relationship: adapts
+  note: The paper repository at its pre-migration revision. This branch uses Lean modules and supplies
+    the independent comparison interface. The prior BookProblem461 formalization by kamyururi supplies
+    the trace family. The present result builds the map onto X. No claim to the earlier solution is made.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/75d1b804b6b11b9fa51172a248d0631acd33d273/lean/Conjectures/BookProblems/BookProblem461.lean
+  relationship: builds-on
+  note: Countable traces from kamyururi’s prior formalization of OPIT II 461.
+- id: https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/c1f7369eb91ebe2e8ee2c9668b741139049aa08a/lean/Conjectures/BookProblems/NyikosPerfectResolution.lean
+  relationship: builds-on
+  note: Earlier public Lean source from Our Goldbach. See NOTICE for origins, attributions and dependencies.
+status:
+  scope: Both parts of Nyikos's Problem 8 concern a map onto the given space. Perfect means a continuous
+    closed surjection with compact fibres. Irreducibility is stated for all closed subsets of the domain.
+    The second result derives local compactness under the boundedness hypothesis. Weight is expressed
+    by the least size of a topological basis, including finite weights.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI Codex
+    framework: Codex and Lean 4
+    tool_setup: AI-assisted research, Lean implementation, revision, statement transcription and compilation
+      checks using Mathlib.
+    prompting_notes: Develop and check the mathematical argument, then align each public statement with
+      the pinned source.
+  notes: The author directed the project. OpenAI Codex contributed substantially to mathematical research,
+    formal proofs, manuscript preparation and review. Exact model versions and costs across sessions were
+    not tracked here.
+fidelity:
+  divergences: Both parts of Nyikos's Problem 8 concern a map onto the given space. Perfect means a continuous
+    closed surjection with compact fibres. Irreducibility is stated for all closed subsets of the domain.
+    The second result derives local compactness under the boundedness hypothesis. Weight is expressed
+    by the least size of a topological basis, including finite weights.
+review:
+  status: self-assessed
+  notes: Checked against the linked Lean statements and the preprint with AI assistance. No independent
+    human certification of the full correspondence is claimed.
+alignment:
+  namespace: Registry
+  statements:
+  - source: Theorem 1.1
+    lean: Registry.resolution
+    module: Solution
+    status: proved
+    note: An irreducible zero-dimensional perfect resolution preserving cardinality and weight.
+  - source: Corollary 6.1
+    lean: Registry.bounded
+    module: Solution
+    status: proved
+    note: In the ω-bounded case local compactness need not be assumed separately.
+acknowledgements: Our Goldbach Community, the Lean and Mathlib contributors, and the authors and contributors
+  credited in the paper and NOTICE.
